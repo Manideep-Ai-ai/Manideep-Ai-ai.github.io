@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="assets/intro-book-lo.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/intro-book.webp">
+<script src="intro.js"></script>
 <title>Manideep Reddy — AI &amp; Full-Stack Engineer in Hyderabad · Portfolio</title>
 <meta name="description" content="Manideep Reddy (Rekha V Manideep Reddy), AI and full-stack engineer in Hyderabad. Builds LLM resume parsing, LangGraph agents and FastAPI/React products like SignAI. Open to full-time AI and software roles in India or remote, and to freelance projects.">
 <link rel="canonical" href="https://manideepreddy.website/">
@@ -73,7 +76,8 @@ header span{font-family:'Caveat';font-size:20px}
 header,.bar{position:relative}
 /* side scraps in the empty desk space beside the book (desktop only, --gut set in fit) */
 .deco{position:fixed;inset:0;pointer-events:none}
-.deco>*{--w:min(var(--m),calc(var(--gut) - 56px));--x:calc(var(--gut)/2 - var(--w)/2);position:absolute;width:var(--w);rotate:var(--r);animation:decoIn .7s cubic-bezier(.2,1.4,.4,1) var(--d) both}
+.deco>*{--w:min(var(--m),calc(var(--gut) - 56px));--x:calc(var(--gut)/2 - var(--w)/2);position:absolute;width:var(--w);rotate:var(--r);animation:decoIn .7s cubic-bezier(.2,1.4,.4,1) var(--d) both,decoSway 5s ease-in-out calc(var(--d) + .7s) infinite alternate;transform-origin:50% 10%}
+@keyframes decoSway{from{rotate:calc(var(--r) - 1.8deg)}to{rotate:calc(var(--r) + 1.8deg)}}
 .deco .l{left:var(--x)}.deco .r{right:var(--x)}
 .deco :is(div,a) img{width:100%}
 .deco img{display:block;height:auto;filter:drop-shadow(0 4px 3px rgba(30,42,28,.2))}
