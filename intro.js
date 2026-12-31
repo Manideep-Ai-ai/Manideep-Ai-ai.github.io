@@ -116,17 +116,25 @@ function burst(box) {
   const R = Math.random, col = ['#5C7057','#89A482','#D1EDD3','#F7F8F2','#3E4F3A','#EEF2EA'];
   const cx = (box.left + box.right) / 2, cy = (box.top + box.bottom) / 2, small = innerWidth < 760;
   const edge = () => { const a = R() * 4 | 0, t = R(); return a < 2 ? [box.left + t * box.width, a ? box.top : box.bottom] : [a === 2 ? box.left : box.right, box.top + t * box.height]; };
-  const dust = Array.from({ length: small ? 26 : 54 }, () => { const [x, y] = edge(), a = Math.atan2(y - cy, x - cx) + (R() - .5) * .7, v = 3 + R() * 9; return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .75, r: 14 + R() * 30, l: 1 }; });
-  const bits = Array.from({ length: small ? 18 : 40 }, () => { const [x, y] = edge(), a = Math.atan2(y - cy, x - cx) + (R() - .5), v = 7 + R() * 14; return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5 - R() * 6, s: 6 + R() * 13, a: R() * 6, va: (R() - .5) * .35, f: R() * 6, vf: .12 + R() * .2, c: col[R() * col.length | 0], j: [R(), R(), R(), R()] }; });
+  const dust = Array.from({ length: small ? 26 : 54 }, () => { const [x, y] = edge(), a = Math.atan2(y - cy, x - cx) + (R() - .5) * .7, v = 3 + R() * 9; return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .45, r: 14 + R() * 30, l: 1 }; });
+  const specks = Array.from({ length: small ? 40 : 90 }, () => { const [x, y] = edge(), a = Math.atan2(y - cy, x - cx) + (R() - .5) * .9, v = 4 + R() * 12; return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .5 - R() * 3, r: .6 + R() * 1.6, l: .6 + R() * .4 }; });
+  const bits = Array.from({ length: small ? 18 : 40 }, () => { const [x, y] = edge(), a = Math.atan2(y - cy, x - cx) + (R() - .5), v = 7 + R() * 14; return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5 - R() * 6, s: 6 + R() * 13, a: R() * 6, va: (R() - .5) * .35, f: R() * 6, vf: .12 + R() * .2, c: col[R() * col.length | 0], j: [R(), R(), R(), R()], ruled: R() < .3 }; });
   let last = performance.now(), age = 0;
   (function step(now) {
     const d = Math.min((now - last) / 16.67, 3); last = now; age += d;
     g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h);
     for (const p of dust) { p.x += p.vx * d; p.y += p.vy * d; p.vx *= .9 ** d; p.vy *= .9 ** d; p.r += 1.1 * d; p.l -= .022 * d; if (p.l <= 0) continue;
-      const q = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); q.addColorStop(0, `rgba(235,242,228,${p.l * .5})`); q.addColorStop(1, 'rgba(235,242,228,0)'); g.fillStyle = q; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill(); }
+      const q = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); q.addColorStop(0, `rgba(235,242,228,${p.l * .32})`); q.addColorStop(1, 'rgba(235,242,228,0)'); g.fillStyle = q; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill(); }
     for (const p of bits) { p.vx *= .97 ** d; p.vy = p.vy * .985 ** d + .42 * d; p.x += p.vx * d + Math.sin(p.f) * .8; p.y += p.vy * d; p.a += p.va * d; p.f += p.vf * d;
-      g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.scale(1, Math.cos(p.f)); g.globalAlpha = Math.max(0, Math.min(1, (120 - age) / 30)); g.fillStyle = p.c; g.beginPath(); const s = p.s;
-      g.moveTo(-s, -s * (.4 + p.j[0] * .4)); g.lineTo(s * (.6 + p.j[1] * .4), -s * .7); g.lineTo(s, s * (.3 + p.j[2] * .4)); g.lineTo(-s * (.5 + p.j[3] * .5), s * .6); g.fill(); g.restore(); }
+      const s = p.s, cf = Math.cos(p.f), shape = () => { g.beginPath(); g.moveTo(-s, -s * (.4 + p.j[0] * .4)); g.lineTo(s * (.6 + p.j[1] * .4), -s * .7); g.lineTo(s, s * (.3 + p.j[2] * .4)); g.lineTo(-s * (.5 + p.j[3] * .5), s * .6); g.closePath(); };
+      const fade = Math.max(0, Math.min(1, (120 - age) / 30));
+      g.save(); g.translate(p.x + 6, p.y + 10); g.rotate(p.a); g.scale(1, cf); g.globalAlpha = fade * .16; g.fillStyle = '#0f160d'; shape(); g.fill(); g.restore();
+      g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.scale(1, cf); g.globalAlpha = fade; g.fillStyle = p.c; shape(); g.fill();
+      if (p.ruled && cf > 0) { g.strokeStyle = 'rgba(92,112,87,.45)'; g.lineWidth = .8; g.beginPath(); g.moveTo(-s, -s * .1); g.lineTo(s, -s * .1); g.moveTo(-s, s * .3); g.lineTo(s, s * .3); g.stroke(); }
+      g.fillStyle = `rgba(20,30,18,${(cf < 0 ? .22 : 0) + (1 - Math.abs(cf)) * .25})`; shape(); g.fill(); g.restore(); }
+    for (const p of specks) { p.vx *= .93 ** d; p.vy = p.vy * .93 ** d + .12 * d; p.x += p.vx * d; p.y += p.vy * d; p.l -= .012 * d; if (p.l <= 0) continue;
+      g.globalAlpha = p.l * .7; g.fillStyle = '#3E4F3A'; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill(); }
+    g.globalAlpha = 1;
     age < 120 && !(skipped && age > 20) ? requestAnimationFrame(step) : c.remove();
   })(last);
 }
