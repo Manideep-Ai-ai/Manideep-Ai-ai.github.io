@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Manideep Reddy — AI &amp; Full-Stack Engineer in Hyderabad · Portfolio">
-<meta property="og:description" content="AI and full-stack engineer in Hyderabad. A scrapbook of what I build: SignAI, LangGraph lead flows, multi-agent research, ML models. Open to roles and freelance work.">
+<meta property="og:description" content="AI and full-stack engineer in Hyderabad. A scrapbook of what I build: SignAI, Leadflow (LangGraph), multi-agent research, ML models. Open to roles and freelance work.">
 <meta property="og:url" content="https://manideepreddy.website/">
 <meta property="og:image" content="https://manideepreddy.website/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -46,7 +46,7 @@
   {"@type":"ListItem","position":6,"url":"https://manideepreddy.website/06-lost-digital-civilization/","name":"Route 25"}]},
  {"@type":"ItemList","name":"Projects","itemListElement":[
   {"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"SignAI","url":"https://signai.in","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Recruitment platform: LLM resume parsing and embedding-based candidate matching.","creator":{"@id":"https://manideepreddy.website/#me"}}},
-  {"@type":"ListItem","position":2,"item":{"@type":"SoftwareSourceCode","name":"Lead Flow","description":"Five-stage LangGraph workflow that finds, qualifies and drafts outreach for business leads, with human approval.","creator":{"@id":"https://manideepreddy.website/#me"}}},
+  {"@type":"ListItem","position":2,"item":{"@type":"SoftwareSourceCode","name":"Leadflow","description":"Five-stage LangGraph workflow that finds, qualifies and drafts outreach for business leads, with human approval.","creator":{"@id":"https://manideepreddy.website/#me"}}},
   {"@type":"ListItem","position":3,"item":{"@type":"SoftwareSourceCode","name":"Jhanko API","description":"Python FastAPI REST layer for a geolocation marketplace with real-time geospatial search.","creator":{"@id":"https://manideepreddy.website/#me"}}},
   {"@type":"ListItem","position":4,"item":{"@type":"SoftwareSourceCode","name":"Omarchy Rosso Corsa theme","codeRepository":"https://github.com/Manideep-Ai-ai/omarchy-rosso-corsa-theme","creator":{"@id":"https://manideepreddy.website/#me"}}}]}
 ]}
@@ -399,7 +399,7 @@ body{background-color:var(--desk);
 </head>
 <body>
 <header><b>MANIDEEP REDDY</b><nav aria-label="Chapters"><button type="button" data-page="1">About</button><button type="button" data-page="4">Work</button><button type="button" data-page="5">Projects</button><button type="button" data-page="10">Portfolios</button><button type="button" data-page="16">Say hi</button><a href="resume.pdf" target="_blank" rel="noopener" data-track="contact-resume">Résumé</a></nav></header>
-<noscript><section class="nojs"><h1>Manideep Reddy</h1><p>Software engineer (AI/ML) in Hyderabad, at Delta Cubes. I build full-stack web apps and the AI inside them: SignAI, LangGraph lead flows, multi-agent research, speech emotion recognition.</p><p><a href="mailto:manideepreddyrekha@gmail.com">manideepreddyrekha@gmail.com</a> · <a href="https://wa.me/918686669066">WhatsApp</a> · <a href="https://github.com/Manideep-Ai-ai">GitHub</a> · <a href="https://linkedin.com/in/rekha-v-manideep-reddy-024976297">LinkedIn</a> · <a href="https://www.instagram.com/venkat.mani_/">Instagram</a> · <a href="resume.pdf">Résumé</a></p></section></noscript>
+<noscript><section class="nojs"><h1>Manideep Reddy</h1><p>Software engineer (AI/ML) in Hyderabad, at Delta Cubes. I build full-stack web apps and the AI inside them: SignAI, Leadflow (LangGraph), multi-agent research, speech emotion recognition.</p><p><a href="mailto:manideepreddyrekha@gmail.com">manideepreddyrekha@gmail.com</a> · <a href="https://wa.me/918686669066">WhatsApp</a> · <a href="https://github.com/Manideep-Ai-ai">GitHub</a> · <a href="https://linkedin.com/in/rekha-v-manideep-reddy-024976297">LinkedIn</a> · <a href="https://www.instagram.com/venkat.mani_/">Instagram</a> · <a href="resume.pdf">Résumé</a></p></section></noscript>
 <div class="deco" id="deco" hidden>
  <img class="l" src="assets/deco/crew.webp" alt="" style="--m:230px;top:11%;--r:-3deg;--d:.9s">
  <div class="pola l" style="--m:180px;top:44%;--r:4deg;--d:1.1s"><img src="assets/deco/grass.webp" alt=""></div>
@@ -493,7 +493,7 @@ const pages=[
  <div style="position:absolute;left:30px;top:512px;width:340px">${chips(['React','Node.js','PostgreSQL','AWS','OpenAI + Claude'],'sg')}</div>
  <a class="hand a" href="https://signai.in" target="_blank" rel="noopener" style="position:absolute;left:30px;bottom:22px;font-size:22px;--d:1000">${ul('visit signai.in ↗','#89A482',1200)}</a>
  ${corner('scrap-m0','right:0;bottom:0',120,'scale:1 -1')}`},
-/* 7 leadflow */ {c:'mint',h:`${R('LEAD FLOW',38)}
+/* 7 leadflow */ {c:'mint',h:`${R('LEADFLOW',38)}
  <div class="flow" style="position:absolute;left:30px;top:96px">${['Scrape job posts','Qualify with Claude Haiku','Find the right contacts','Draft with Claude Sonnet','A human approves (Telegram)','Send'].map((s,i,a)=>`<span class="chip a fromL" style="margin-left:${[0,22,44,22,0,22][i]}px;white-space:nowrap;--d:${250+i*150};--r:${i%2?1.5:-1.5}deg;background:${PAL[i%4][0]};color:${PAL[i%4][1]};clip-path:${torn(rng('f'+i),4)}">${s}</span>${i<a.length-1?`<span class="arrow a" style="margin-left:${[14,36,36,14,14][i]}px;--d:${320+i*150}">${['↘','↘','↙','↙','↘'][i]}</span>`:''}`).join('')}</div>
  <div class="a pop" style="position:absolute;right:16px;top:96px;width:176px;--r:5deg;--d:500"><img src="assets/book/ticket.webp" alt="" style="width:100%;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))"><span class="hand tk" style="top:37%">a job post</span><span class="hand tk" style="top:53%">your inbox</span></div>
  <img class="stamp" src="assets/book/real/${use('leadflow')}.webp" alt="Leadflow logo" width="440" height="75" draggable="false" style="right:28px;top:250px;width:164px;height:auto;--r:-3deg;--d:900">

@@ -8,7 +8,7 @@
 
 ## Selected work
 - [SignAI](https://signai.in): recruitment platform I build and maintain at Delta Cubes. LLM resume parsing plus an embedding matcher that returns ranked shortlists; becoming a multi-tenant SaaS. React, Node.js, PostgreSQL, AWS, OpenAI and Claude.
-- Lead Flow: five-stage LangGraph workflow (scrape job posts, qualify with Claude Haiku, find contacts, draft with Claude Sonnet, human approval in Telegram). n8n and Apify scrape.
+- Leadflow: five-stage LangGraph workflow (scrape job posts, qualify with Claude Haiku, find contacts, draft with Claude Sonnet, human approval in Telegram). n8n and Apify scrape.
 - Jhanko: Python/FastAPI REST layer for a geolocation marketplace serving mobile and web; real-time geospatial search, about 30% faster responses.
 - [Omarchy Rosso Corsa](https://github.com/Manideep-Ai-ai/omarchy-rosso-corsa-theme): open-source racing-red desktop theme for Omarchy Linux.
 
